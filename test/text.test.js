@@ -10,6 +10,10 @@ test('slugify keeps digits', () => {
   assert.equal(slugify('Release 2 Beta 10'), 'release-2-beta-10')
 })
 
+test('slugify keeps an all-digit input', () => {
+  assert.equal(slugify('2024'), '2024')
+})
+
 test('wordCount counts words separated by whitespace', () => {
   assert.equal(wordCount('one two  three'), 3)
 })
