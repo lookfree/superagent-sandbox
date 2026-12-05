@@ -4,5 +4,8 @@ export function slugify(input) {
 }
 
 export function wordCount(input) {
-  return input.split(/\s+/).filter(Boolean).length
+  // Chinese is written without spaces, so each Han character counts as one word
+  // while other scripts keep the whitespace-separated word semantics.
+  const tokens = input.match(/\p{Script=Han}|[^\s\p{Script=Han}]+/gu) ?? []
+  return tokens.filter((token) => /[\p{L}\p{N}]/u.test(token)).length
 }

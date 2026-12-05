@@ -17,3 +17,19 @@ test('slugify keeps an all-digit input', () => {
 test('wordCount counts words separated by whitespace', () => {
   assert.equal(wordCount('one two  three'), 3)
 })
+
+test('wordCount counts Chinese by character', () => {
+  assert.equal(wordCount('你好世界'), 4)
+})
+
+test('wordCount ignores punctuation around Chinese text', () => {
+  assert.equal(wordCount('你好，世界。'), 4)
+})
+
+test('wordCount counts mixed Chinese and Latin text', () => {
+  assert.equal(wordCount('Hello 世界 2024'), 4)
+})
+
+test('wordCount returns 0 for an empty string', () => {
+  assert.equal(wordCount(''), 0)
+})
