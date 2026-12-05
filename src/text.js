@@ -16,6 +16,7 @@ export function slugify(input) {
  * @example
  * wordCount('one two  three') // 3
  * wordCount('你好世界') // 4
+ * wordCount('你好，世界。') // 4
  * wordCount('Hello 世界 2024') // 4
  */
 export function wordCount(input) {
