@@ -12,7 +12,7 @@ Run the tests with `npm test` (Node 20 or later).
 import { slugify, wordCount } from './src/text.js'
 ```
 
-### `slugify(input)`：生成 slug
+### `slugify(input)`：生成 Slug
 
 去掉首尾空白并统一转成小写，只保留 `a-z` 和 `0-9`，其余字符替换为连字符，再去掉首尾多余的连字符。数字会保留，纯数字输入也原样返回。
 
