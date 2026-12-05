@@ -6,6 +6,10 @@ test('slugify lowercases and joins words with dashes', () => {
   assert.equal(slugify('  Hello World! '), 'hello-world')
 })
 
+test('slugify keeps digits', () => {
+  assert.equal(slugify('Release 2 Beta 10'), 'release-2-beta-10')
+})
+
 test('wordCount counts words separated by whitespace', () => {
   assert.equal(wordCount('one two  three'), 3)
 })
