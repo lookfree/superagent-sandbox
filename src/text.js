@@ -1,6 +1,12 @@
 /** Small text helpers used to exercise the agent on real code. */
 export function slugify(input) {
-  return input.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  // Keep ASCII letters, ASCII digits and Han characters; every other run of
+  // characters (punctuation, whitespace, other scripts) becomes one dash.
+  return input
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9\p{Script=Han}]+/gu, '-')
+    .replace(/^-|-$/g, '')
 }
 
 export function wordCount(input) {
