@@ -14,6 +14,14 @@ test('slugify keeps an all-digit input', () => {
   assert.equal(slugify('2024'), '2024')
 })
 
+test('slugify uses a custom separator between words', () => {
+  assert.equal(slugify('  Release 2 Beta 10! ', '_'), 'release_2_beta_10')
+})
+
+test('slugify joins words when the separator is empty', () => {
+  assert.equal(slugify('Hello World!', ''), 'helloworld')
+})
+
 test('wordCount counts words separated by whitespace', () => {
   assert.equal(wordCount('one two  three'), 3)
 })
