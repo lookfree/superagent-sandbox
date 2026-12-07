@@ -25,3 +25,24 @@ export function wordCount(input) {
   const tokens = input.match(/\p{Script=Han}|[^\s\p{Script=Han}]+/gu) ?? []
   return tokens.filter((token) => /[\p{L}\p{N}]/u.test(token)).length
 }
+
+/**
+ * Shortens text that is longer than a given number of characters.
+ *
+ * Characters are counted by Unicode code point, so a surrogate pair such as
+ * an emoji counts once. When the text is too long, the first `n` characters
+ * are kept and an ellipsis (`…`) is appended, making the result `n + 1`
+ * characters long. Text of `n` characters or fewer is returned unchanged.
+ *
+ * @param {string} input - The text to truncate.
+ * @param {number} n - Maximum number of characters to keep before the ellipsis.
+ * @returns {string} The text unchanged, or the kept characters followed by `…`.
+ * @example
+ * truncate('Hello world', 5) // 'Hello…'
+ * truncate('Hello', 5) // 'Hello'
+ */
+export function truncate(input, n) {
+  const chars = Array.from(input)
+  if (chars.length <= n) return input
+  return chars.slice(0, Math.max(0, n)).join('') + '…'
+}
