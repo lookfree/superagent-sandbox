@@ -30,6 +30,14 @@ test('wordCount counts mixed Chinese and Latin text', () => {
   assert.equal(wordCount('Hello 世界 2024'), 4)
 })
 
+test('wordCount counts words separated by runs of spaces', () => {
+  assert.equal(wordCount('one    two   three'), 3)
+})
+
+test('wordCount ignores leading and trailing spaces', () => {
+  assert.equal(wordCount('  one two three  '), 3)
+})
+
 test('wordCount returns 0 for an empty string', () => {
   assert.equal(wordCount(''), 0)
 })
