@@ -1,4 +1,24 @@
 /** Small text helpers used to exercise the agent on real code. */
+
+/**
+ * Capitalizes the first character of a piece of text.
+ *
+ * Only the first character is upper-cased; the rest of the string is
+ * returned unchanged, and an empty string is returned as-is.
+ *
+ * @param {string} input - The text to capitalize.
+ * @returns {string} The input with its first character upper-cased.
+ * @example
+ * capitalize('hello world') // 'Hello world'
+ * capitalize('') // ''
+ */
+export function capitalize(input) {
+  if (input === '') return ''
+  // Destructuring iterates by code point, so an astral first character is kept whole.
+  const [first] = input
+  return first.toUpperCase() + input.slice(first.length)
+}
+
 export function slugify(input) {
   return input.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }

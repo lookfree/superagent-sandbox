@@ -1,6 +1,14 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { slugify, wordCount } from '../src/text.js'
+import { capitalize, slugify, wordCount } from '../src/text.js'
+
+test('capitalize uppercases only the first character', () => {
+  assert.equal(capitalize('hello world'), 'Hello world')
+})
+
+test('capitalize returns an empty string unchanged', () => {
+  assert.equal(capitalize(''), '')
+})
 
 test('slugify lowercases and joins words with dashes', () => {
   assert.equal(slugify('  Hello World! '), 'hello-world')
