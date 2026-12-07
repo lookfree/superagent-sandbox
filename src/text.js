@@ -1,4 +1,18 @@
 /** Small text helpers used to exercise the agent on real code. */
+
+/**
+ * Turns text into a URL-friendly slug.
+ *
+ * Surrounding whitespace is trimmed and the text is lowercased. Every run of
+ * characters outside `a-z` and `0-9` becomes a single hyphen, and hyphens at the
+ * start or end of the result are removed. Digits are kept.
+ *
+ * @param {string} input - The text to turn into a slug.
+ * @returns {string} The slug; `''` when the input has no ASCII letter or digit.
+ * @example
+ * slugify('  Hello World! ') // 'hello-world'
+ * slugify('Release 2 Beta 10') // 'release-2-beta-10'
+ */
 export function slugify(input) {
   return input.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
