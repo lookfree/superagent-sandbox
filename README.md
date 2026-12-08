@@ -43,3 +43,18 @@ npm test
 
 需要 Node.js 20 或更高版本。
 
+## 常见问题
+
+### 怎么运行测试？
+
+在仓库根目录执行 `npm test`：
+
+```bash
+npm test
+```
+
+`npm test` 调用 Node.js 内置的测试运行器 `node --test`，运行 `test/` 目录下的测试文件。测试只依赖 Node.js 标准库，不需要先安装第三方依赖。
+
+### 需要什么 Node 版本？
+
+需要 Node.js 20 或更高版本。
