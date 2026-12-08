@@ -29,11 +29,10 @@ export function wordCount(input) {
 /**
  * Shortens text that is longer than `n` characters.
  *
- * The text is cut to its first `n` characters and an ellipsis (`…`) is
- * appended after them, so a shortened result is `n + 1` characters long and
- * never drops a character without marking it. Text of `n` characters or fewer
- * is returned unchanged. Characters are counted as Unicode code points, so an
- * emoji or any other character outside the BMP counts once.
+ * The first `n` characters are kept and an ellipsis (`…`) is appended after
+ * them, so the ellipsis always shows that text was dropped. Text of `n`
+ * characters or fewer is returned unchanged. Characters are counted as Unicode
+ * code points, so an emoji or any other character outside the BMP counts once.
  *
  * @param {string} input - The text to shorten.
  * @param {number} n - How many characters to keep before the ellipsis; negative
