@@ -1,4 +1,19 @@
 /** Small text helpers used to exercise the agent on real code. */
+
+/**
+ * Builds a URL-friendly slug from a piece of text.
+ *
+ * The input is trimmed and lowercased, every run of characters other than
+ * `a`–`z` and `0`–`9` becomes a single dash, and dashes at either end are
+ * removed. Only ASCII letters and digits survive, so non-ASCII text such as
+ * Chinese characters is dropped rather than transliterated.
+ *
+ * @param {string} input - The text to turn into a slug.
+ * @returns {string} The slug; an empty string when the input holds no ASCII letter or digit.
+ * @example
+ * slugify('  Hello World! ') // 'hello-world'
+ * slugify('你好') // ''
+ */
 export function slugify(input) {
   return input.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
