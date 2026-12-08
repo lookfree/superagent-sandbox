@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { slugify, wordCount } from '../src/text.js'
+import { capitalize, slugify, wordCount } from '../src/text.js'
 
 test('slugify lowercases and joins words with dashes', () => {
   assert.equal(slugify('  Hello World! '), 'hello-world')
@@ -12,6 +12,14 @@ test('slugify keeps digits', () => {
 
 test('slugify keeps an all-digit input', () => {
   assert.equal(slugify('2024'), '2024')
+})
+
+test('capitalize upper-cases the first character only', () => {
+  assert.equal(capitalize('hello World'), 'Hello World')
+})
+
+test('capitalize returns an empty string unchanged', () => {
+  assert.equal(capitalize(''), '')
 })
 
 test('wordCount counts words separated by whitespace', () => {

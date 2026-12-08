@@ -4,6 +4,20 @@ export function slugify(input) {
 }
 
 /**
+ * Upper-cases the first character of the text and leaves the rest unchanged.
+ *
+ * @param {string} input - The text to capitalize.
+ * @returns {string} The text with an upper-case first character; an empty
+ * string is returned unchanged.
+ * @example
+ * capitalize('hello World') // 'Hello World'
+ * capitalize('') // ''
+ */
+export function capitalize(input) {
+  return input.charAt(0).toUpperCase() + input.slice(1)
+}
+
+/**
  * Counts the words in a piece of text.
  *
  * Latin and other scripts are counted by whitespace, so a run of non-space
