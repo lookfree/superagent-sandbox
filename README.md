@@ -16,6 +16,8 @@ import { slugify, wordCount } from './src/text.js'
 
 去掉首尾空白并统一转成小写，只保留 `a-z` 和 `0-9`，其余字符替换为 `separator`（默认连字符 `-`），再去掉首尾多余的 `separator`。数字会保留，纯数字输入也原样返回。
 
+第二个参数 `separator` 可选，用来指定替换和连接用的分隔符，默认是 `-`；传入其他字符串即可生成不同风格的 slug。
+
 ```js
 slugify('  Hello World! ')   // 'hello-world'
 slugify('Release 2 Beta 10') // 'release-2-beta-10'
