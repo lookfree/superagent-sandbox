@@ -25,3 +25,20 @@ export function wordCount(input) {
   const tokens = input.match(/\p{Script=Han}|[^\s\p{Script=Han}]+/gu) ?? []
   return tokens.filter((token) => /[\p{L}\p{N}]/u.test(token)).length
 }
+
+/**
+ * Reverses the order of the words in a piece of text.
+ *
+ * Words are separated by runs of whitespace, so several spaces between two
+ * words count as one separator and the result joins the words with a single
+ * space.
+ *
+ * @param {string} input - The text whose word order to reverse.
+ * @returns {string} The words in reverse order; `''` when the input has none.
+ * @example
+ * reverseWords('one two three') // 'three two one'
+ * reverseWords('  one   two  ') // 'two one'
+ */
+export function reverseWords(input) {
+  return input.split(/\s+/).filter(Boolean).reverse().join(' ')
+}
