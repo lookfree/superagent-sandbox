@@ -43,7 +43,7 @@ npm test
 
 需要 Node.js 20 或更高版本。
 
-## API
+## API reference
 
 - `slugify(input)` — 去掉首尾空白并转成小写后只保留 `a-z` 和 `0-9`，其余字符替换为连字符并去掉首尾连字符，返回 slug 字符串。
 - `wordCount(input)` — 按空格统计词数，每个汉字算一个词，忽略标点符号，返回词数。
