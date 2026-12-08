@@ -1,6 +1,22 @@
 /** Small text helpers used to exercise the agent on real code. */
-export function slugify(input) {
-  return input.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+/**
+ * Builds a slug from text.
+ *
+ * @param {string} input - The text to slugify.
+ * @param {string} [separator='-'] - The string that joins the slug's parts.
+ * @returns {string} The lowercased slug without leading or trailing separators.
+ * @example
+ * slugify('  Hello World! ') // 'hello-world'
+ * slugify('Hello World', '_') // 'hello_world'
+ */
+export function slugify(input, separator = '-') {
+  let slug = input.trim().toLowerCase().replace(/[^a-z0-9]+/g, () => separator)
+  if (separator) {
+    if (slug.startsWith(separator)) slug = slug.slice(separator.length)
+    if (slug.endsWith(separator)) slug = slug.slice(0, -separator.length)
+  }
+  return slug
 }
 
 /**
