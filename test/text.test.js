@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { slugify, wordCount } from '../src/text.js'
+import { slugify, truncate, wordCount } from '../src/text.js'
 
 test('slugify lowercases and joins words with dashes', () => {
   assert.equal(slugify('  Hello World! '), 'hello-world')
@@ -32,4 +32,14 @@ test('wordCount counts mixed Chinese and Latin text', () => {
 
 test('wordCount returns 0 for an empty string', () => {
   assert.equal(wordCount(''), 0)
+})
+
+test('truncate cuts text longer than n and appends an ellipsis', () => {
+  assert.equal(truncate('Hello world', 5), 'Hello…')
+  assert.equal(truncate('你好，世界。', 3), '你好，…')
+})
+
+test('truncate returns text of at most n characters unchanged', () => {
+  assert.equal(truncate('Hello', 5), 'Hello')
+  assert.equal(truncate('', 3), '')
 })

@@ -25,3 +25,26 @@ export function wordCount(input) {
   const tokens = input.match(/\p{Script=Han}|[^\s\p{Script=Han}]+/gu) ?? []
   return tokens.filter((token) => /[\p{L}\p{N}]/u.test(token)).length
 }
+
+/**
+ * Shortens text that is longer than a given number of characters.
+ *
+ * Characters are counted as Unicode code points, so a Chinese character or an
+ * emoji counts as one character rather than two UTF-16 units. When the input is
+ * within the limit it is returned unchanged, and when it is cut an ellipsis
+ * (`'…'`) is appended, so the result can be one character longer than `n`.
+ *
+ * @param {string} input - The text to shorten.
+ * @param {number} n - The maximum number of characters to keep.
+ * @returns {string} The original text, or its first `n` characters plus `'…'`.
+ * @example
+ * truncate('Hello world', 5) // 'Hello…'
+ * truncate('Hello', 5) // 'Hello'
+ * truncate('你好，世界。', 3) // '你好，…'
+ */
+export function truncate(input, n) {
+  // Count code points rather than UTF-16 units so surrogate pairs stay intact.
+  const characters = Array.from(input)
+  if (characters.length <= n) return input
+  return characters.slice(0, Math.max(0, n)).join('') + '…'
+}
