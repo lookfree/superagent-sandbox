@@ -1,4 +1,25 @@
 /** Small text helpers used to exercise the agent on real code. */
+
+/**
+ * Truncates text that is longer than `n` characters.
+ *
+ * Characters are counted as Unicode code points, so a surrogate pair such as
+ * an emoji counts as one character. Text that is exactly `n` characters long
+ * is returned unchanged; longer text keeps its first `n` characters and gets
+ * an ellipsis (`…`) appended.
+ *
+ * @param {string} input - The text to truncate.
+ * @param {number} n - Maximum number of characters to keep before the ellipsis.
+ * @returns {string} The original text, or its first `n` characters plus `…`.
+ * @example
+ * truncate('hello world', 5) // 'hello…'
+ * truncate('hello', 5) // 'hello'
+ */
+export function truncate(input, n) {
+  const chars = Array.from(input)
+  return chars.length > n ? chars.slice(0, n).join('') + '…' : input
+}
+
 export function slugify(input) {
   return input.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
