@@ -1,6 +1,27 @@
 /** Small text helpers used to exercise the agent on real code. */
-export function slugify(input) {
-  return input.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/**
+ * Turns text into a URL-friendly slug.
+ *
+ * Trims the input, lowercases it, replaces every run of characters outside
+ * `a-z0-9` with the separator, and strips separators from both ends.
+ *
+ * @param {string} input - The text to slugify.
+ * @param {string} separator - The string used between words; defaults to `-`.
+ * @returns {string} The slug; empty when the input has nothing slugifiable.
+ * @example
+ * slugify('  Hello World! ') // 'hello-world'
+ * slugify('Hello World!', '_') // 'hello_world'
+ */
+export function slugify(input, separator = '-') {
+  const joiner = String(separator)
+  if (joiner === '') {
+    return input.trim().toLowerCase().replace(/[^a-z0-9]+/g, '')
+  }
+  const edge = new RegExp(`^(?:${escapeRegExp(joiner)})|(?:${escapeRegExp(joiner)})$`, 'g')
+  return input.trim().toLowerCase().replace(/[^a-z0-9]+/g, joiner).replace(edge, '')
 }
 
 /**
