@@ -25,3 +25,23 @@ export function wordCount(input) {
   const tokens = input.match(/\p{Script=Han}|[^\s\p{Script=Han}]+/gu) ?? []
   return tokens.filter((token) => /[\p{L}\p{N}]/u.test(token)).length
 }
+
+/**
+ * Reverses the order of the space-separated words in a piece of text.
+ *
+ * Runs of whitespace separate words and are collapsed to a single space in the
+ * result, and leading or trailing whitespace is dropped. The words themselves
+ * are kept as written.
+ *
+ * @param {string} input - The text whose words to reverse.
+ * @returns {string} The words in reverse order, separated by single spaces;
+ *   an empty string when the input has no words.
+ * @example
+ * reverseWords('one two three') // 'three two one'
+ * reverseWords('  hello   world  ') // 'world hello'
+ * reverseWords('   ') // ''
+ */
+export function reverseWords(input) {
+  const words = input.split(/\s+/).filter(Boolean)
+  return words.reverse().join(' ')
+}
