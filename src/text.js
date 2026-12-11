@@ -1,6 +1,21 @@
 /** Small text helpers used to exercise the agent on real code. */
-export function slugify(input) {
-  return input.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+/**
+ * Builds a URL-friendly slug from text.
+ *
+ * The input is lowercased, only ASCII letters and digits are kept, and the
+ * runs between them are joined with `separator`.
+ *
+ * @param {string} input - The text to slugify.
+ * @param {string} [separator='-'] - The string placed between words.
+ * @returns {string} The slug; an empty string when the input has no letters or digits.
+ * @example
+ * slugify('  Hello World! ') // 'hello-world'
+ * slugify('Hello World!', '_') // 'hello_world'
+ */
+export function slugify(input, separator = '-') {
+  const words = input.toLowerCase().match(/[a-z0-9]+/g) ?? []
+  return words.join(separator)
 }
 
 /**

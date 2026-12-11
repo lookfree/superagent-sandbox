@@ -12,14 +12,15 @@ Run the tests with `npm test` (Node 20 or later).
 import { slugify, wordCount } from './src/text.js'
 ```
 
-### `slugify(input)`：生成 slug
+### `slugify(input, separator = '-')`：生成 slug
 
-去掉首尾空白并统一转成小写，只保留 `a-z` 和 `0-9`，其余字符替换为连字符，再去掉首尾多余的连字符。数字会保留，纯数字输入也原样返回。
+去掉首尾空白并统一转成小写，只保留 `a-z` 和 `0-9`，用分隔符（默认为连字符）连接各段，首尾不会出现多余的分隔符。数字会保留，纯数字输入也原样返回。
 
 ```js
 slugify('  Hello World! ')   // 'hello-world'
 slugify('Release 2 Beta 10') // 'release-2-beta-10'
 slugify('2024')              // '2024'
+slugify('Hello World!', '_') // 'hello_world'
 ```
 
 注意：目前只保留 ASCII 字母和数字，中文等非 ASCII 字符会被替换掉，例如 `slugify('你好')` 返回空字符串。
