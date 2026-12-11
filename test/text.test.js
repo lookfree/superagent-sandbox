@@ -18,6 +18,14 @@ test('wordCount counts words separated by whitespace', () => {
   assert.equal(wordCount('one two  three'), 3)
 })
 
+test('wordCount counts words separated by multiple spaces', () => {
+  assert.equal(wordCount('one    two   three'), 3)
+})
+
+test('wordCount ignores leading and trailing spaces', () => {
+  assert.equal(wordCount('   one two three   '), 3)
+})
+
 test('wordCount counts Chinese by character', () => {
   assert.equal(wordCount('你好世界'), 4)
 })
