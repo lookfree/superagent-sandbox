@@ -16,6 +16,8 @@ import { slugify, wordCount } from './src/text.js'
 
 去掉首尾空白并统一转成小写，只保留 `a-z` 和 `0-9`，用分隔符（默认为连字符）连接各段，首尾不会出现多余的分隔符。数字会保留，纯数字输入也原样返回。
 
+第二个参数 `separator` 用来指定单词之间的分隔符，默认是 `-`，也可以传入 `_`、`/` 等自定义字符串；它只会出现在单词之间，不会出现在 slug 首尾。
+
 ```js
 slugify('  Hello World! ')   // 'hello-world'
 slugify('Release 2 Beta 10') // 'release-2-beta-10'
