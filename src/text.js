@@ -25,3 +25,20 @@ export function wordCount(input) {
   const tokens = input.match(/\p{Script=Han}|[^\s\p{Script=Han}]+/gu) ?? []
   return tokens.filter((token) => /[\p{L}\p{N}]/u.test(token)).length
 }
+
+/**
+ * Upper-cases the first character of a piece of text.
+ *
+ * Only the first character is changed; the rest of the text is returned
+ * untouched, so any casing inside the string is preserved. An empty string is
+ * returned unchanged.
+ *
+ * @param {string} input - The text to capitalize.
+ * @returns {string} The input with its first character upper-cased.
+ * @example
+ * capitalize('hello world') // 'Hello world'
+ * capitalize('') // ''
+ */
+export function capitalize(input) {
+  return input.charAt(0).toUpperCase() + input.slice(1)
+}
