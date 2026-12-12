@@ -4,6 +4,24 @@ export function slugify(input) {
 }
 
 /**
+ * Reverses the order of the words in a piece of text.
+ *
+ * Words are separated by whitespace, and any run of whitespace counts as a
+ * single separator, so the result always joins the words with one space and
+ * drops leading and trailing whitespace.
+ *
+ * @param {string} input - The text whose word order to reverse.
+ * @returns {string} The words in reverse order; `''` for an empty input.
+ * @example
+ * reverseWords('one two three') // 'three two one'
+ * reverseWords('  one   two  ') // 'two one'
+ */
+export function reverseWords(input) {
+  const words = input.trim().split(/\s+/)
+  return words[0] === '' ? '' : words.reverse().join(' ')
+}
+
+/**
  * Counts the words in a piece of text.
  *
  * Latin and other scripts are counted by whitespace, so a run of non-space

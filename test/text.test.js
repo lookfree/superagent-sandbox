@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { slugify, wordCount } from '../src/text.js'
+import { reverseWords, slugify, wordCount } from '../src/text.js'
 
 test('slugify lowercases and joins words with dashes', () => {
   assert.equal(slugify('  Hello World! '), 'hello-world')
@@ -12,6 +12,14 @@ test('slugify keeps digits', () => {
 
 test('slugify keeps an all-digit input', () => {
   assert.equal(slugify('2024'), '2024')
+})
+
+test('reverseWords reverses the order of words', () => {
+  assert.equal(reverseWords('one two three'), 'three two one')
+})
+
+test('reverseWords treats a run of spaces as one separator', () => {
+  assert.equal(reverseWords('  one   two  three '), 'three two one')
 })
 
 test('wordCount counts words separated by whitespace', () => {
