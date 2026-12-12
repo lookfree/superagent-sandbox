@@ -33,3 +33,8 @@ test('wordCount counts mixed Chinese and Latin text', () => {
 test('wordCount returns 0 for an empty string', () => {
   assert.equal(wordCount(''), 0)
 })
+
+test('wordCount returns 0 for whitespace-only text', () => {
+  assert.equal(wordCount(' '), 0)
+  assert.equal(wordCount(' \t\n  '), 0)
+})
