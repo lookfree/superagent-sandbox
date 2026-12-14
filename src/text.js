@@ -1,4 +1,19 @@
 /** Small text helpers used to exercise the agent on real code. */
+
+/**
+ * Turns a piece of text into a lowercase URL slug.
+ *
+ * The input is trimmed and lowercased, every run of characters outside `a-z`
+ * and `0-9` becomes a single dash, and dashes left at either end are removed.
+ * Only ASCII letters and digits survive, so text in other scripts, such as
+ * Chinese, produces an empty string.
+ *
+ * @param {string} input - The text to slugify.
+ * @returns {string} The slug; an empty string when the input has no ASCII letter or digit.
+ * @example
+ * slugify('  Hello World! ') // 'hello-world'
+ * slugify('Release 2 Beta 10') // 'release-2-beta-10'
+ */
 export function slugify(input) {
   return input.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 }
