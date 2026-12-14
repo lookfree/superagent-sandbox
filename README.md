@@ -14,7 +14,7 @@ import { slugify, wordCount } from './src/text.js'
 
 ### `slugify(input)`：生成 slug
 
-去掉首尾空白并统一转成小写，只保留 `a-z` 和 `0-9`，其余字符替换为连字符，再去掉首尾多余的连字符。数字会保留，纯数字输入也原样返回。
+去掉首尾空白并统一转成小写，只保留 `a-z` 和 `0-9`，其余字符替换为连字符，再去掉首尾多余的连字符。数字会保留，纯数字输入也原样返回。可选的第二个参数 `separator` 用于指定分隔符，默认为 `'-'`，例如 `slugify('Hello World!', '_')` 返回 `hello_world`。
 
 ```js
 slugify('  Hello World! ')   // 'hello-world'
