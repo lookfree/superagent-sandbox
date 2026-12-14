@@ -25,3 +25,23 @@ export function wordCount(input) {
   const tokens = input.match(/\p{Script=Han}|[^\s\p{Script=Han}]+/gu) ?? []
   return tokens.filter((token) => /[\p{L}\p{N}]/u.test(token)).length
 }
+
+/**
+ * Shortens text to at most `n` characters, appending an ellipsis when cut.
+ *
+ * Characters are counted by code point, so a character outside the Basic
+ * Multilingual Plane counts as one. The ellipsis is added after the first `n`
+ * characters, so a truncated result is `n + 1` characters long. Text that is
+ * already `n` characters or shorter is returned unchanged.
+ *
+ * @param {string} input - The text to shorten.
+ * @param {number} n - The maximum number of characters to keep.
+ * @returns {string} The unchanged input, or its first `n` characters plus `…`.
+ * @example
+ * truncate('one two three', 7) // 'one two…'
+ * truncate('short', 10) // 'short'
+ */
+export function truncate(input, n) {
+  const characters = [...input]
+  return characters.length > n ? `${characters.slice(0, n).join('')}…` : input
+}
