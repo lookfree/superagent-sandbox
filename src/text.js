@@ -1,6 +1,27 @@
 /** Small text helpers used to exercise the agent on real code. */
-export function slugify(input) {
-  return input.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+const REGEXP_SPECIAL = /[.*+?^${}()|[\]\\]/g
+
+/**
+ * Converts text to a lowercase slug containing only `a-z` and `0-9`.
+ *
+ * Runs of other characters collapse into one separator, and separators at
+ * either end are removed.
+ *
+ * @param {string} input - The text to convert.
+ * @param {string} [separator='-'] - The string placed between words.
+ * @returns {string} The slug, or an empty string when no letters or digits remain.
+ * @example
+ * slugify('  Hello World! ') // 'hello-world'
+ * slugify('Hello World!', '_') // 'hello_world'
+ */
+export function slugify(input, separator = '-') {
+  const escaped = separator.replace(REGEXP_SPECIAL, '\\$&')
+  return input
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, () => separator)
+    .replace(new RegExp(`^(?:${escaped})|(?:${escaped})$`, 'g'), '')
 }
 
 /**
