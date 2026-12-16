@@ -6,10 +6,10 @@ Run the tests with `npm test` (Node 20 or later).
 
 ## 中文使用说明
 
-`src/text.js` 提供两个文本工具函数，按 ES Module 引入即可使用：
+`src/text.js` 提供三个文本工具函数，按 ES Module 引入即可使用：
 
 ```js
-import { slugify, wordCount } from './src/text.js'
+import { slugify, wordCount, truncate } from './src/text.js'
 ```
 
 ### `slugify(input)`：生成 slug
@@ -33,6 +33,16 @@ wordCount('one two  three')  // 3
 wordCount('你好世界')         // 4
 wordCount('你好，世界。')     // 4
 wordCount('Hello 世界 2024') // 4
+```
+
+### `truncate(input, n)`：截断长文本
+
+长度不超过 `n` 个字符时原样返回；超过时保留前 `n` 个字符并在末尾追加 `…`，因此截断后的结果长度为 `n + 1`。字符按 Unicode 码点计算，中文和 emoji 不会被截成半个。
+
+```js
+truncate('Hello world', 5)  // 'Hello…'
+truncate('你好世界', 4)      // '你好世界'
+truncate('你好世界', 2)      // '你好…'
 ```
 
 ### 运行测试
